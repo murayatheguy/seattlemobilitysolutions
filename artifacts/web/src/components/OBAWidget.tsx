@@ -6,11 +6,11 @@ export function OBAWidget() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [stops, setStops] = useState<any[]>([]);
-  const apiKey = import.meta.env.VITE_OBA_API_KEY;
+  const apiKey = import.meta.env.NEXT_PUBLIC_OBA_API_KEY || import.meta.env.VITE_OBA_API_KEY;
 
   const handleSearch = async (queryAddress: string) => {
     if (!apiKey) {
-      setError("OBA API key not configured — add VITE_OBA_API_KEY to your environment.");
+      setError("OBA API key not configured — add NEXT_PUBLIC_OBA_API_KEY to your environment.");
       return;
     }
     if (!queryAddress.trim()) return;
@@ -37,7 +37,7 @@ export function OBAWidget() {
 
   const handleMyLocation = () => {
     if (!apiKey) {
-      setError("OBA API key not configured — add VITE_OBA_API_KEY to your environment.");
+      setError("OBA API key not configured — add NEXT_PUBLIC_OBA_API_KEY to your environment.");
       return;
     }
     if (!navigator.geolocation) {

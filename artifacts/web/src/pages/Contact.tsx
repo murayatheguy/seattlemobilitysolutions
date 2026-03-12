@@ -183,12 +183,20 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="flex-grow rounded-3xl overflow-hidden relative min-h-[300px] bg-gradient-to-br from-teal to-teal-dark shadow-md flex items-center justify-center p-8 text-center">
-                  <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(#ffffff 2px, transparent 2px)", backgroundSize: "32px 32px" }} />
-                  <div className="relative z-10">
-                    <MapPin className="w-16 h-16 text-white mx-auto mb-4" />
-                    <h3 className="text-2xl font-display font-bold text-white mb-2">Federal Way, WA</h3>
-                    <p className="text-white/80 font-medium">Proudly serving all of Puget Sound.</p>
+                <div className="flex-grow rounded-3xl overflow-hidden relative min-h-[320px] shadow-md border border-brand-border">
+                  <iframe
+                    title="Seattle Mobility Solutions service area — Federal Way, WA"
+                    src="https://maps.google.com/maps?q=Federal+Way,+WA+98003&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0, minHeight: 320 }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                  <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2 shadow-sm border border-brand-border">
+                    <MapPin className="w-4 h-4 text-teal flex-shrink-0" />
+                    <span className="text-xs font-bold text-navy">Federal Way, WA · Serving Puget Sound</span>
                   </div>
                 </div>
               </div>
