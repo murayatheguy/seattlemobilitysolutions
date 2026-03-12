@@ -1,0 +1,373 @@
+# Replit Agent Prompt — Seattle Mobility Solutions Website
+
+## OVERVIEW
+
+Build a production-ready Next.js 14 website for **Seattle Mobility Solutions**, a professional NEMT (Non-Emergency Medical Transportation) company based in Federal Way, Washington. The site is primarily a **booking/service site** with a secondary "community resource" layer (live bus finder + paratransit links). The primary goal is getting visitors to **book a ride**.
+
+---
+
+## TECH STACK
+
+- **Framework:** Next.js 14 App Router
+- **Styling:** Tailwind CSS
+- **Fonts:** `@fontsource/plus-jakarta-sans` and `@fontsource/playfair-display` and `@fontsource/lora` (no Google CDN)
+- **Images:** `next/image` for all images
+- **Language:** TypeScript
+- All pages are **Server Components** by default
+- `"use client"` only on: nav scroll/mobile toggle, BookingForm submit, OBAWidget (geolocation + fetch), RevealWrapper (IntersectionObserver)
+
+### SSR Verification
+After build, run:
+```bash
+curl http://localhost:3000 | grep "Reliable transport"
+```
+The h1 text must appear in raw HTML — confirming true SSR.
+
+---
+
+## DESIGN SYSTEM
+
+### Colors (define in tailwind.config.ts)
+```
+navy:        #0f2044
+navy-mid:    #1a3260
+navy-light:  #e8edf5
+teal:        #09b89d
+teal-dark:   #078f7a
+teal-light:  #e6faf7
+ink:         #1a2535
+text:        #4a5e78
+text-light:  #8096b4
+border:      #dce4ef
+border-mid:  #c8d4e8
+off:         #f7f9fc
+mist:        #f0f4f8
+yellow:      #ffc93c
+orange:      #ff7c42
+purple:      #6c63ff
+```
+
+### Typography
+- **Headings:** Playfair Display, weight 700/800, tight tracking (-0.02em)
+- **Body/UI:** Plus Jakarta Sans, weight 400/500/600/700/800
+- **Italic accents:** Lora italic 500 (blockquotes, tagline)
+
+### Design Style
+- **Light backgrounds only** — white, off-white (#f7f9fc), mist (#f0f4f8), teal-light (#e6faf7)
+- **Hero background:** `linear-gradient(160deg, #e6faf7 0%, #f0faf8 40%, #f7f9fc 100%)`
+- Rounded cards (border-radius 16–24px), pill buttons (border-radius 9999px)
+- Subtle shadows, smooth hover transitions (200–250ms)
+- Scroll-triggered fade-up animations via IntersectionObserver
+
+---
+
+## LOGO (CSS/HTML — no image file needed)
+
+Render in both nav and footer:
+```html
+<div class="logo-box" style="display:inline-flex; align-items:center; border:2px solid #0f2044; padding:10px 18px 10px 14px; gap:14px; background:#fff;">
+  <span style="font-family:'Playfair Display',serif; font-size:26px; font-weight:700; color:#0f2044; line-height:1;">Seattle</span>
+  <div style="width:1px; height:36px; background:#c8d4e8;"></div>
+  <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#0f2044; line-height:1.5;">Mobility<br/>Solutions</div>
+</div>
+```
+In the footer, use `border-color: rgba(255,255,255,0.15)` and white text on dark background.
+
+---
+
+## BUSINESS INFO
+
+- **Company:** Seattle Mobility Solutions
+- **Founded:** 2017 by Francis & Sara Mwangi
+- **Phone:** (425) 598-5404
+- **Email:** info@mobilityseattle.com
+- **Location:** Federal Way, Washington
+- **Service area:** Puget Sound region
+- **Booking URL:** https://ridewithokapi.com/book
+- **Facebook:** https://www.facebook.com/SeattleMobility
+- **Twitter/X:** https://x.com/Seattlemobility
+- **Tagline:** "Access Your World"
+
+---
+
+## SITE STRUCTURE
+
+```
+/               → Homepage (all sections)
+/services       → Services detail page
+/about          → About Francis & Sara
+/contact        → Contact + booking form
+```
+
+---
+
+## PAGE: HOMEPAGE `/`
+
+### 1. NAV (Client Component — scroll behavior)
+- Fixed top, always white background with subtle shadow
+- Height: 72px, padding: 0 60px
+- Left: Logo box (see above)
+- Center links: Services · Why Us · Reviews · Free Resources ↓ · Contact
+  - "Free Resources ↓" should be muted (text-light color, smaller font) — it's secondary
+- Right: Phone button `(425) 598-5404` + teal "Book a Ride" pill button → `#contact`
+- On scroll past 50px: add stronger shadow
+- Mobile (<768px): hide center links, show hamburger menu
+
+### 2. HERO SECTION
+- Full viewport height, light teal gradient background
+- Subtle grid overlay (teal lines at 6% opacity, 52px grid)
+- Decorative blurred circles (teal + navy, low opacity)
+
+**Left column:**
+- Pill tag: pulsing green dot + "Professional NEMT · Puget Sound · Since 2017"
+- H1: `Reliable transport,` / `when it matters most.` — "most." in teal
+- Body: "Seattle Mobility Solutions provides professional, door-to-door medical transportation for wheelchair users, ambulatory patients, and stretcher transport — 24 hours a day, 7 days a week."
+- CTAs: Teal pill "Book a Ride" → `#contact` + Navy outline "Call (425) 598-5404" → `tel:4255985404`
+
+**Right column (hidden on mobile):**
+- Label: "What we provide" (muted uppercase)
+- 3 white cards with teal icons, each linking to `#contact`:
+  - Wheelchair Transport — "Power & manual chair — door to door" — badge: "Book Now"
+  - Stretcher / Gurney (NEAS) — "Non-emergency ambulance service" — badge: "Book Now"
+  - Ambulatory Transport — "Assisted rides to medical appointments" — badge: "Book Now"
+- 1 dashed/dimmed card linking to `#resources`:
+  - "Can't afford a ride?" — "See free transit & paratransit options →" (no badge)
+
+### 3. MARQUEE STRIP
+- Teal background, scrolling left animation
+- Items: NEMT Rides · Wheelchair Accessible · 24/7 Availability · CPR-Certified Drivers · Equipment Rentals · Serving Puget Sound · Insured & Licensed · Door-to-Door Service
+- Duplicate items for seamless loop
+
+### 4. OUR SERVICES SECTION `id="offer"`
+- Background: #f7f9fc (off-white)
+- Section header (centered):
+  - Eyebrow: "Our Services"
+  - H2: "Professional transport," / "built around **you**" (em = teal italic)
+  - Subtext: "Every ride is handled by CPR-certified, background-checked drivers trained in patient care — available 24/7 across the Puget Sound region."
+
+**Grid layout:** `grid-cols-[1.6fr_1fr_1fr]` on desktop
+
+**Primary card (spans full left column, navy background):**
+- Tag: "Professional NEMT · Est. 2017"
+- H3: "Seattle Mobility Solutions"
+- Description paragraph
+- 4 service rows with teal checkmarks:
+  - Wheelchair & Power Chair Transport
+  - Stretcher / Gurney (NEAS)
+  - Ambulatory Transport
+  - Medical Equipment Rentals (Free Delivery)
+- Full-width teal "Book a Ride →" button → `#contact`
+
+**4 smaller white cards (2x2 grid on right):**
+Each has icon, h4, short description, "Book now →" link to `#contact`:
+1. Wheelchair Rides (blue icon)
+2. Ambulatory Transport (orange icon)
+3. Stretcher / NEAS (green icon)
+4. Equipment Rentals (purple icon)
+
+**Resources nudge bar** (below grid, `id="resources"`):
+- Muted gray background, dashed border feel
+- Text: "**Need a free option?** We also provide links to King County Metro Access, Pierce Transit SHUTTLE, live OBA bus arrivals, and ORCA reduced-fare cards for those who qualify."
+- Small outlined link: "View free resources →" → `#transit`
+
+### 5. OBA TRANSIT FINDER `id="transit"` (Client Component)
+- Background: #f0f4f8 (mist), top border
+- Reduced padding (52px vs 96px for main sections)
+- **2-column layout:**
+
+**Left (text):**
+- Small label: "Free Resource · King & Pierce County"
+- H3: "Live Bus Arrivals Near You"
+- Short description (2 sentences max)
+- Info note: "Covers King County & Pierce County only." (navy-light background pill)
+
+**Right (OBA widget):**
+- Navy header bar with clock icon, title "OneBusAway — Live Arrivals", subtitle "Real-time data · King & Pierce County"
+- Search row: text input + "My Location" button + "Search" button
+- Results area (min-height: 160px):
+  - Default: placeholder icon + "Enter an address or tap 'My Location'"
+  - Loading state: spinner
+  - Results: stop cards showing stop name, distance, direction, arrival chips (route + minutes)
+  - Error state: red error bar
+- Footer: "Powered by OneBusAway" + "King & Pierce County"
+
+**OBA API implementation:**
+```typescript
+// Geocoding: Nominatim (free, no key needed)
+const geo = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address + ', Washington State')}&limit=1`)
+
+// Stops near location:
+const stops = await fetch(`https://api.pugetsound.onebusaway.org/api/where/stops-for-location.json?lat=${lat}&lon=${lon}&radius=400&key=${OBA_KEY}`)
+
+// Arrivals for a stop:
+const arrivals = await fetch(`https://api.pugetsound.onebusaway.org/api/where/arrivals-and-departures-for-stop/${stopId}.json?minutesBefore=0&minutesAfter=60&key=${OBA_KEY}`)
+```
+Store OBA_KEY in `.env.local` as `NEXT_PUBLIC_OBA_API_KEY`. Show top 4 stops, top 4 arrivals per stop. Display predicted arrival time as minutes away (e.g. "14 mins"). Arrivals < 10 min show amber chip, others show gray.
+
+### 6. FREE PROGRAMS `id="paratransit"`
+- Background: white, top border
+- Reduced padding (52px)
+- H3: "Free & Low-Cost Programs for Eligible Riders"
+- Subtext: "If cost is a barrier, these public programs may help. We're happy to point you in the right direction."
+- **2x2 grid of compact list items** (not full cards):
+
+Each item: colored icon box + bold name + muted subtitle + arrow →
+
+| Program | Link | Subtitle |
+|---|---|---|
+| King County Metro Access | https://kingcounty.gov/en/dept/metro/rider-tools/programs-and-services/access-transportation-services | ADA paratransit · Free · Door-to-door |
+| Pierce Transit SHUTTLE | https://www.piercetransit.org/shuttle/ | ADA paratransit · Free · Pierce County |
+| ORCA Reduced Fare Card | https://www.myorca.com/reduced-fare | 50% off · Disabled & Medicare riders |
+| Live Bus Arrivals (OBA) | scrolls to #transit | Real-time stops · King & Pierce County |
+
+### 7. WHY CHOOSE US `id="why"`
+- Background: white
+- Eyebrow: "Why Choose Us"
+- H2: "The standard of care" / "you **deserve**"
+- 4-column grid of cards:
+  1. **Safety First** — CPR-certified, background-checked drivers. Every ride insured.
+  2. **Always On Time** — Medical appointments can't wait. We coordinate every pickup.
+  3. **Genuine Compassion** — Drivers treat every passenger with dignity and respect.
+  4. **24/7 Available** — Early morning dialysis or late-night discharge — always here.
+
+### 8. TESTIMONIALS `id="testi"`
+- Background: #f7f9fc
+- H2: "What our riders say"
+- 3 cards:
+  1. Jennifer M., Family Caregiver · Seattle — "Professional, punctual, and genuinely kind. They treated my mother with so much dignity. We won't use anyone else for her medical transport."
+  2. Robert K., Patient · Federal Way — "The driver was already waiting when we came out of the hospital. No stress, no waiting. That kind of reliability is everything when you're recovering."
+  3. Dorothy S., Patient · Renton — "When the bus couldn't accommodate my gurney, Seattle Mobility stepped in without hesitation. Professional, kind, and always on time."
+
+### 9. CONTACT / BOOKING `id="contact"`
+- Background: navy (#0f2044)
+- 2-column layout
+
+**Left (contact info):**
+- Eyebrow: "Book Our NEMT Service" (teal)
+- H2: "Ready to ride with **us directly?**" (white)
+- Subtext: "When public transit or paratransit programs can't meet your timeline or medical needs — we're here, 24 hours a day." (white/60% opacity)
+- 3 contact cards (semi-transparent white on navy):
+  - Phone: (425) 598-5404
+  - Email: info@mobilityseattle.com
+  - Location: Federal Way, Washington · Serving all of Puget Sound
+- "Open 24 Hours · 7 Days a Week" badge (teal background)
+
+**Right (booking form — Client Component):**
+- White card, rounded corners, shadow
+- Fields: First Name / Last Name (row) · Phone / Email (row) · Service Type (select: Ambulatory, Wheelchair, Stretcher/Gurney, Equipment Rental) · Date / Time (row) · Pickup Address · Destination · Special Notes (textarea)
+- Submit: navy "Request Ride & Get a Quote →" button
+- On submit: show success state "✓ Request Received — We'll Call You Shortly!"
+- Note: form is UI only — wire to your backend/email service separately
+
+### 10. FOOTER
+- Background: #0a1628
+- 4-column grid: Brand (logo + description + social icons) · Our Services · Free Resources · Contact
+- Tagline in Lora italic: *"Access Your World"*
+- Copyright: © 2026 Seattle Mobility Solutions
+
+**Footer nav columns:**
+
+Our Services: Wheelchair Transport · Gurney/Stretcher · Ambulatory · Equipment Rentals
+
+Free Resources: Live Bus Finder · Metro Access · Pierce SHUTTLE · ORCA Reduced Fare
+
+Contact: (425) 598-5404 · info@mobilityseattle.com · Federal Way WA · Book Online (ridewithokapi.com/book)
+
+---
+
+## PAGE: `/services`
+
+Full detail page for each service. Sections:
+1. Hero with navy background, service overview
+2. Three service cards (Wheelchair, Ambulatory, Stretcher) with full descriptions
+3. Equipment rentals grid: Mobility Scooters, Manual Wheelchairs, Power Wheelchairs, Walkers & Rollators, Oxygen Concentrators, Hoyer Lifts, Hospital Beds, Canes & Crutches, Bathroom Safety Equipment — all with "Free delivery" badge
+4. CTA section → book a ride
+
+---
+
+## PAGE: `/about`
+
+1. Hero: "Founded on compassion" — introduce Francis & Sara Mwangi, founded 2017
+2. Mission section: commitment to dignified, reliable transport
+3. Why we started: personal story / community need
+4. Team values: Safety, Compassion, Reliability, Community
+5. CTA → book a ride
+
+---
+
+## PAGE: `/contact`
+
+Standalone contact page with:
+1. Full booking form (same as homepage)
+2. Map embed placeholder (Federal Way, WA)
+3. All contact details
+4. FAQ accordion: common questions about NEMT, insurance, service area, equipment
+
+---
+
+## METADATA (SEO)
+
+In `app/layout.tsx`:
+```typescript
+export const metadata = {
+  title: 'Seattle Mobility Solutions | Professional NEMT Transportation',
+  description: 'Door-to-door wheelchair, stretcher, and ambulatory medical transport in Federal Way and the Puget Sound region. Available 24/7. Call (425) 598-5404.',
+  keywords: 'NEMT Seattle, wheelchair transport Federal Way, medical transportation Puget Sound, non-emergency ambulance',
+}
+```
+
+Each page gets its own metadata export. Add `public/sitemap.xml` and `public/robots.txt`.
+
+---
+
+## ANIMATIONS
+
+- Hero elements: `fadeUp` keyframe animation with staggered delays (0.1s, 0.2s, 0.3s, 0.4s)
+- All sections: IntersectionObserver fade-up on scroll (threshold: 0.08, translateY: 24px → 0, duration: 0.65s)
+- Stagger delay classes: d1=0.08s, d2=0.16s, d3=0.24s, d4=0.32s
+- Marquee: CSS `animation: marquee 28s linear infinite`
+- Card hovers: `translateY(-4px)` + shadow increase, 200ms ease
+- Pathway cards: `translateX(4px)` on hover
+
+---
+
+## FILE STRUCTURE
+
+```
+app/
+  layout.tsx          ← root layout, fonts, metadata
+  page.tsx            ← homepage
+  services/page.tsx
+  about/page.tsx
+  contact/page.tsx
+components/
+  Nav.tsx             ← "use client" — scroll + mobile menu
+  Logo.tsx            ← CSS logo box (no image)
+  Hero.tsx
+  ServicesSection.tsx
+  OBAWidget.tsx       ← "use client" — geolocation + API calls
+  FreeResourcesSection.tsx
+  WhyUs.tsx
+  Testimonials.tsx
+  BookingForm.tsx     ← "use client" — form state
+  Footer.tsx
+  RevealWrapper.tsx   ← "use client" — IntersectionObserver
+  MarqueeStrip.tsx
+public/
+  sitemap.xml
+  robots.txt
+.env.local
+  NEXT_PUBLIC_OBA_API_KEY=your_key_here
+```
+
+---
+
+## IMPORTANT NOTES FOR REPLIT
+
+1. **No dark hero** — the hero must use the light teal gradient, not a dark navy background
+2. **SMS booking is the primary goal** — every section should drive toward `#contact` or the phone number
+3. **Transit/paratransit are secondary** — they live below the fold, use reduced padding, no large h2 headings
+4. **OBA widget** needs a real API key in `.env.local` — the UI should work gracefully without it (show a "Enter your OBA API key" message in the widget if the key is missing)
+5. **Logo is CSS-only** — do not use an image file for the logo; render it with HTML/CSS exactly as specified
+6. **All fonts via @fontsource** — not Google CDN links
+7. **Verify SSR** — run `curl localhost:3000 | grep "Reliable transport"` and confirm the h1 is in raw HTML
