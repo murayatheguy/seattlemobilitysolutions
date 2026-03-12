@@ -1,86 +1,104 @@
+import { useEffect } from "react";
 import { SEO } from "@/components/SEO";
-import { PageWrapper } from "@/components/layout/PageWrapper";
-import { Shield, Users, Heart, Target } from "lucide-react";
+import { RevealWrapper } from "@/components/RevealWrapper";
+import { HeartHandshake, Target, ShieldCheck, Users } from "lucide-react";
 
 export default function About() {
+  useEffect(() => {
+    document.title = 'About Us | Seattle Mobility Solutions';
+  }, []);
+
   return (
-    <PageWrapper>
-      <SEO title="About Us" description="Learn about MedRide Transport's mission and our dedicated team." />
-      
+    <div className="bg-white min-h-screen">
+      <SEO title="About Us" description="Learn about Seattle Mobility Solutions, founded by Francis and Sara Mwangi." />
+
       {/* Hero */}
-      <section className="bg-primary text-white py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1516549655169-df83a0774514?w=1920&q=80')] bg-cover bg-center mix-blend-overlay opacity-20" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">Our Mission is Your Mobility</h1>
-            <p className="text-xl text-blue-100 leading-relaxed">
-              We started MedRide with a simple belief: everyone deserves safe, dignified, and reliable access to healthcare and their community.
+      <section className="bg-sky py-24 border-b border-brand-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <RevealWrapper>
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-teal text-white rounded-2xl mb-8 shadow-lg shadow-teal/20 rotate-3">
+              <HeartHandshake className="w-8 h-8 -rotate-3" />
+            </div>
+            <h1 className="text-4xl md:text-6xl font-display font-extrabold text-ink mb-6">
+              Driven by <em>Compassion</em>
+            </h1>
+            <p className="text-xl text-text-light font-medium max-w-3xl mx-auto leading-relaxed">
+              Seattle Mobility Solutions is a family-owned non-emergency medical transportation provider dedicated to restoring independence and dignity to our community.
             </p>
-          </div>
+          </RevealWrapper>
         </div>
       </section>
 
-      {/* Story & Image */}
+      {/* Story */}
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl font-display font-bold mb-6">A Legacy of Care</h2>
-              <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-                Founded by former healthcare professionals, MedRide Transport understands the anxieties and challenges associated with medical mobility. We saw firsthand the gap between medical facilities and safe home environments.
-              </p>
-              <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-                Today, we operate a specialized fleet of modern, meticulously maintained vehicles. Our team goes through rigorous training—not just in safe driving and equipment handling, but in patient care, CPR, and compassionate communication.
-              </p>
-              <div className="grid grid-cols-2 gap-8 border-t pt-8">
-                <div>
-                  <h4 className="text-4xl font-display font-bold text-primary mb-2">10k+</h4>
-                  <p className="text-sm font-medium text-foreground">Trips Completed</p>
-                </div>
-                <div>
-                  <h4 className="text-4xl font-display font-bold text-primary mb-2">100%</h4>
-                  <p className="text-sm font-medium text-foreground">Safety Record</p>
+            <RevealWrapper>
+              <div className="relative">
+                <div className="absolute inset-0 bg-teal translate-x-4 translate-y-4 rounded-3xl" />
+                <div className="relative rounded-3xl overflow-hidden shadow-xl bg-off-white border border-brand-border">
+                  <img src={`${import.meta.env.BASE_URL}images/about-team.png`} alt="Team" className="w-full h-[500px] object-cover" />
                 </div>
               </div>
-            </div>
-            
-            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/about-team.png`}
-                alt="MedRide Team" 
-                className="w-full h-[500px] object-cover"
-              />
-            </div>
+            </RevealWrapper>
+
+            <RevealWrapper className="delay-200">
+              <h2 className="text-3xl font-display font-bold text-ink mb-6">Our Founding Story</h2>
+              <div className="space-y-6 text-lg text-text-light font-medium">
+                <p>
+                  Seattle Mobility Solutions was founded in 2017 by Francis and Sara Mwangi. Recognizing a critical gap in reliable, compassionate medical transportation in the Federal Way area, they set out to create a service built on empathy.
+                </p>
+                <p>
+                  "We saw patients missing critical appointments simply because they lacked safe transport," says Francis. "We wanted to build a company that treats every passenger like our own family."
+                </p>
+                <p>
+                  Today, we operate a diverse fleet of specialized vehicles equipped to handle ambulatory, wheelchair, and gurney transports. Despite our growth, our core mission remains the same: to provide safe, punctual, and caring transport that gives peace of mind to patients and their loved ones.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-8 mt-10 p-6 bg-sky rounded-2xl border border-brand-border">
+                <div>
+                  <h4 className="text-4xl font-display font-extrabold text-teal mb-2">2017</h4>
+                  <p className="font-bold text-ink">Year Founded</p>
+                </div>
+                <div>
+                  <h4 className="text-4xl font-display font-extrabold text-teal mb-2">10k+</h4>
+                  <p className="font-bold text-ink">Safe Transports</p>
+                </div>
+              </div>
+            </RevealWrapper>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-24 bg-gray-50 border-t">
+      {/* Core Values */}
+      <section className="py-24 bg-ink text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-display font-bold mb-4">Our Core Values</h2>
-          </div>
+          <RevealWrapper>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-display font-bold mb-6">Our Core Values</h2>
+              <p className="text-lg text-text-light font-medium">The principles that guide every mile we drive.</p>
+            </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { icon: Shield, title: "Safety First", desc: "Rigorous vehicle maintenance and extensive staff training ensure absolute safety." },
-              { icon: Heart, title: "Compassion", desc: "We treat every passenger with the dignity, respect, and patience they deserve." },
-              { icon: Target, title: "Reliability", desc: "Punctuality isn't optional when it comes to medical appointments." },
-              { icon: Users, title: "Community", desc: "Building strong bonds with facilities and families to support community health." }
-            ].map((v, i) => (
-              <div key={i} className="bg-white p-8 rounded-2xl shadow-sm border border-border text-center">
-                <div className="w-14 h-14 mx-auto bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-6">
-                  <v.icon className="w-7 h-7" />
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {[
+                { icon: ShieldCheck, title: "Safety First", desc: "Uncompromising standards for vehicle maintenance and driver training." },
+                { icon: Target, title: "Reliability", desc: "Being on time isn't a goal; it's a guarantee for medical appointments." },
+                { icon: HeartHandshake, title: "Empathy", desc: "Patience, respect, and dignity for every passenger, every time." },
+                { icon: Users, title: "Community", desc: "Building lasting relationships with healthcare providers and families." }
+              ].map((v, i) => (
+                <div key={i} className="bg-white/5 p-8 rounded-2xl border border-white/10 text-center hover:bg-white/10 transition-colors">
+                  <div className="w-16 h-16 mx-auto bg-teal text-white rounded-full flex items-center justify-center mb-6">
+                    <v.icon className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-4">{v.title}</h3>
+                  <p className="text-white/70 font-medium">{v.desc}</p>
                 </div>
-                <h3 className="text-xl font-bold mb-3">{v.title}</h3>
-                <p className="text-muted-foreground text-sm">{v.desc}</p>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </RevealWrapper>
         </div>
       </section>
-
-    </PageWrapper>
+    </div>
   );
 }

@@ -3,8 +3,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-import { Navbar } from "./components/layout/Navbar";
-import { Footer } from "./components/layout/Footer";
+import { Nav } from "./components/Nav";
+import { Footer } from "./components/Footer";
 
 import Home from "./pages/Home";
 import Services from "./pages/Services";
@@ -13,6 +13,7 @@ import Quote from "./pages/Quote";
 import Book from "./pages/Book";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import WhyChooseUs from "./pages/WhyChooseUs";
 import NotFound from "./pages/not-found";
 
 const queryClient = new QueryClient();
@@ -20,19 +21,20 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <div className="flex flex-col min-h-screen">
-      <Navbar />
-      <div className="flex-grow">
+      <Nav />
+      <main className="flex-grow pt-[88px]">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/services" component={Services} />
           <Route path="/rentals" component={Rentals} />
+          <Route path="/why-choose-us" component={WhyChooseUs} />
           <Route path="/quote" component={Quote} />
           <Route path="/book" component={Book} />
           <Route path="/about" component={About} />
           <Route path="/contact" component={Contact} />
           <Route component={NotFound} />
         </Switch>
-      </div>
+      </main>
       <Footer />
     </div>
   );

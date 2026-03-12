@@ -1,0 +1,117 @@
+Build a production-ready, SEO-optimized website for Seattle Mobility Solutions using Next.js 14 with the App Router. This is a non-emergency medical transportation (NEMT) company based in Federal Way, Washington.
+
+CRITICAL TECHNICAL REQUIREMENTS — DO NOT DEVIATE:
+
+Use Next.js 14 App Router exclusively
+Every page must be a React Server Component by default — rendered on the server so crawlers see full HTML immediately
+Only use "use client" for the mobile menu toggle and the booking form submit button — nothing else
+Implement the Metadata API in app/layout.tsx and each page.tsx for unique title, description, and OpenGraph tags
+Generate a public/sitemap.xml and public/robots.txt
+Use next/image for all images with proper alt tags
+Use Tailwind CSS for all styling
+Install and use @fontsource/plus-jakarta-sans and @fontsource/lora for fonts — do not use Google Fonts CDN links
+
+
+COLOR TOKENS — use these exactly as CSS variables or Tailwind config:
+teal:        #09b89d
+teal-dark:   #078f7a
+teal-light:  #e6faf7
+sky:         #eef9f7
+off-white:   #f7fafa
+ink:         #0f1f1c
+text:        #4a6360
+text-light:  #7fa09b
+border:      #d8edea
+yellow:      #ffe566
+orange:      #ff8c42
+
+FONT RULES:
+
+Headings (h1, h2, h3): Plus Jakarta Sans, weight 800/700
+Italic accent words inside headings: Lora, italic, weight 600
+Body text: Plus Jakarta Sans, weight 400/500
+All buttons: Plus Jakarta Sans, weight 700
+
+
+PAGES TO BUILD:
+/ — Homepage with these sections in order:
+
+Sticky nav with logo, links (Services, About, Rentals, Why Us, Contact), and "Book a Ride" pill button. Nav becomes white with blur shadow on scroll.
+Hero: light off-white background, large h1 "Moving people with care & heart", subheading about NEMT in Puget Sound, two CTA buttons (Book a Ride, phone number), social proof row showing avatar stack + "10,000+ rides · 4.9★". On desktop show a right-side booking card with 4 service rows (Ambulatory, Wheelchair, Gurney, Equipment Rentals) each with icon and hover effect, plus a green "Get an Instant Quote" button. Decorative dot-grid patterns and a large radial gradient circle on the right.
+Animated marquee strip (teal background, white text) cycling: Wheelchair Transport · Gurney/Stretcher · Ambulatory Transport · Equipment Rentals · 24/7 Availability · CPR-Certified Drivers · Free Delivery
+Stats row (white background, 4 columns with bottom border): 10,000+ Rides · 4.9★ Rating · 24/7 Available · Est. 2017 — numbers use teal gradient text
+Services section (off-white background): header with h2 + "Book Now" button aligned right; 3 service cards in a grid each with a colored top bar (teal/yellow/orange), large icon, title, description, footer with "Book" link; full-width teal gradient destination banner below the cards showing 14 destination pill tags
+About section (white background): two-column layout — left is image with "Est. 2017 · Federal Way WA" badge overlay and a floating stats card ("10,000+ clients served"); right has h2, lead paragraph, body copy, founders card (Francis & Sara Mwangi with initials avatars), CTA button
+Why Choose Us (sky background): centered header + 4-column card grid — Safety First, Always On Time, Compassionate Care, 24/7 Support — each card has icon that flips to white on hover with teal background
+Equipment Rentals (white background): two-column — left has h2, description, 2-column chip grid of 8 equipment items with checkmark icons, CTA button; right has image with a "FREE Delivery" teal badge overlay
+How It Works (off-white background): centered header + 4-step grid with large circular bubbles, numbered badges, dashed connector line between bubbles on desktop
+Testimonials (white background): rating chip showing "4.9 · 100+ reviews", h2, 3 cards on sky background with blockquote in Lora italic, star rating, author name/role
+Contact / Booking (off-white background): two-column — left has h2, 3 contact cards (phone, email, address) with hover translate effect, teal "Open 24/7" badge; right is a white booking form card with fields: First Name, Last Name, Phone, Email, Service Type (dropdown), Pickup Date, Pickup Time, Pickup Address, Destination, Special Notes, submit button
+Footer (dark ink background): 4-column grid — brand column with logo + tagline + social icons (Facebook, Twitter, phone); Services links; Company links; Contact links. Bottom bar with copyright + italic "Access Your World" tagline
+
+/services — Services detail page with full descriptions of all 3 transport services and the destination list
+/about — About page with full company story, founders, vision, and promise
+/why-choose-us — Why Choose Us page
+/contact — Contact page with the full booking form and contact details
+
+REAL BUSINESS CONTENT — use exactly:
+
+Company: Seattle Mobility Solutions
+Tagline: "Access Your World"
+Phone: (425) 598-5404
+Email: info@mobilityseattle.com
+Address: Federal Way, Washington
+Book online: https://ridewithokapi.com/book
+Facebook: https://www.facebook.com/SeattleMobility
+Twitter: https://x.com/Seattlemobility
+Founded: 2017 by Francis and Sara Mwangi
+Services: Ambulatory Transportation, Wheelchair Ride Service, Stretcher/Gurney (NEAS)
+Equipment rentals include: Mobility Scooters, Manual & Power Wheelchairs, Walkers & Rollators, Oxygen Concentrators, Hoyer Lifts & Transfer Aids, Hospital Beds, Canes & Crutches, Bathroom Safety Equipment
+
+
+ANIMATIONS & INTERACTIONS:
+
+Nav shadow/blur on scroll — use a small "use client" hook
+All cards: hover:-translate-y-1.5 with transition-all duration-200
+Why cards: icon background transitions from teal-light to teal, icon color from teal to white on hover
+Service cards: colored top bar slides in on hover using scaleX from left
+How It Works bubbles: border turns teal and lifts on hover
+Scroll reveal: use IntersectionObserver in a single "use client" component that adds a visible class — stagger children with transition-delay
+Marquee: pure CSS @keyframes animation, no JS
+Form submit: client component with validation — show success state on submit
+
+
+FILE STRUCTURE:
+app/
+  layout.tsx         ← root layout, Metadata, fonts
+  page.tsx           ← homepage (Server Component)
+  services/page.tsx
+  about/page.tsx
+  why-choose-us/page.tsx
+  contact/page.tsx
+components/
+  Nav.tsx            ← "use client" for scroll + mobile menu
+  Hero.tsx           ← Server Component
+  Marquee.tsx        ← Server Component (CSS-only animation)
+  Stats.tsx          ← Server Component
+  Services.tsx       ← Server Component
+  About.tsx          ← Server Component
+  WhyUs.tsx          ← Server Component
+  Rentals.tsx        ← Server Component
+  HowItWorks.tsx     ← Server Component
+  Testimonials.tsx   ← Server Component
+  BookingForm.tsx    ← "use client" for form state
+  Contact.tsx        ← Server Component wrapping BookingForm
+  Footer.tsx         ← Server Component
+  RevealWrapper.tsx  ← "use client" IntersectionObserver wrapper
+public/
+  sitemap.xml
+  robots.txt
+tailwind.config.ts   ← extend with custom colors and fonts
+
+VERIFY BEFORE FINISHING:
+
+Run curl localhost:3000 and confirm the raw HTML contains the h1 text "Moving people with care & heart" — this proves SSR is working
+Confirm zero "use client" directives on any file containing main page content or headings
+Confirm app/layout.tsx exports a metadata object with title and description
+Confirm next/image is used for every <img> tag

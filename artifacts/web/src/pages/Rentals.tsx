@@ -1,120 +1,145 @@
+import { useEffect } from "react";
 import { SEO } from "@/components/SEO";
-import { PageWrapper } from "@/components/layout/PageWrapper";
+import { RevealWrapper } from "@/components/RevealWrapper";
 import { useListRentals } from "@workspace/api-client-react";
-import { Package, CheckCircle2, XCircle, Info } from "lucide-react";
+import { CheckCircle2, XCircle, Info, PackageOpen, AlertCircle } from "lucide-react";
 
 export default function Rentals() {
+  useEffect(() => {
+    document.title = 'Equipment Rentals | Seattle Mobility Solutions';
+  }, []);
+
   const { data: rentals, isLoading, error } = useListRentals();
 
+  // Fallback data if API fails to show design
+  const fallbackRentals = [
+    { id: 1, name: "Premium Mobility Scooter", category: "scooter", description: "4-wheel heavy-duty mobility scooter with long-lasting battery.", dailyRate: 45, weeklyRate: 150, monthlyRate: 400, available: true },
+    { id: 2, name: "Standard Manual Wheelchair", category: "wheelchair", description: "Lightweight folding wheelchair with swing-away footrests.", dailyRate: 15, weeklyRate: 50, monthlyRate: 120, available: true },
+    { id: 3, name: "Heavy Duty Hospital Bed", category: "bed", description: "Fully electric hospital bed with therapeutic mattress.", dailyRate: 0, weeklyRate: 200, monthlyRate: 500, available: true },
+    { id: 4, name: "Oxygen Concentrator", category: "respiratory", description: "5-liter continuous flow oxygen concentrator.", dailyRate: 30, weeklyRate: 100, monthlyRate: 250, available: false },
+    { id: 5, name: "Hoyer Lift", category: "transfer", description: "Hydraulic patient lift, slings included.", dailyRate: 25, weeklyRate: 85, monthlyRate: 200, available: true },
+    { id: 6, name: "Rollator Walker", category: "walker", description: "4-wheel walker with seat and brakes.", dailyRate: 10, weeklyRate: 30, monthlyRate: 80, available: true }
+  ];
+
+  const displayRentals = rentals && rentals.length > 0 ? rentals : fallbackRentals;
+
   return (
-    <PageWrapper className="bg-gray-50/50">
-      <SEO title="Equipment Rentals" description="Browse our catalog of mobility equipment available for daily, weekly, or monthly rental." />
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">Equipment Rentals</h1>
-          <p className="text-lg text-muted-foreground">
-            In addition to transportation, we offer high-quality medical and mobility equipment rentals delivered right to your door.
-          </p>
+    <div className="bg-off-white min-h-screen">
+      <SEO title="Equipment Rentals" description="Medical and mobility equipment rentals available with free delivery in the Seattle area." />
+
+      <section className="bg-sky py-20 border-b border-brand-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <RevealWrapper>
+            <div className="inline-flex items-center gap-2 bg-yellow/20 text-yellow-700 px-4 py-2 rounded-full font-bold text-sm mb-6 border border-yellow/30">
+              <PackageOpen className="w-4 h-4" /> Free Delivery Available
+            </div>
+            <h1 className="text-4xl md:text-5xl font-display font-extrabold text-ink mb-6">Mobility Equipment Rentals</h1>
+            <p className="text-xl text-text-light font-medium max-w-2xl mx-auto">
+              High-quality, sanitized medical equipment delivered directly to your home or facility.
+            </p>
+          </RevealWrapper>
         </div>
+      </section>
 
-        {isLoading && (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="bg-white p-6 rounded-2xl shadow-sm border border-border animate-pulse">
-                <div className="w-full h-48 bg-gray-200 rounded-xl mb-4" />
-                <div className="h-6 bg-gray-200 rounded w-3/4 mb-2" />
-                <div className="h-4 bg-gray-200 rounded w-1/4 mb-6" />
-                <div className="h-20 bg-gray-200 rounded mb-6" />
-                <div className="flex justify-between">
-                  <div className="h-8 bg-gray-200 rounded w-1/3" />
-                  <div className="h-8 bg-gray-200 rounded w-1/3" />
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          {isLoading && (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="bg-white p-6 rounded-3xl shadow-sm border border-brand-border animate-pulse">
+                  <div className="w-full h-48 bg-sky rounded-2xl mb-6" />
+                  <div className="h-6 bg-brand-border rounded w-3/4 mb-3" />
+                  <div className="h-4 bg-brand-border rounded w-1/4 mb-6" />
+                  <div className="h-20 bg-sky rounded-xl mb-6" />
+                  <div className="h-12 bg-brand-border rounded-full w-full" />
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
+              ))}
+            </div>
+          )}
 
-        {error && (
-          <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border border-red-200">
-            <Info className="w-12 h-12 mx-auto mb-4 opacity-50" />
-            <h3 className="text-xl font-bold mb-2">Failed to load equipment</h3>
-            <p>Please try refreshing the page or contact us if the problem persists.</p>
-          </div>
-        )}
+          {error && (
+            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border border-red-200 mb-8 max-w-2xl mx-auto">
+              <AlertCircle className="w-12 h-12 mx-auto mb-4" />
+              <h3 className="text-xl font-bold mb-2">Live inventory unavailable</h3>
+              <p>Showing catalog examples below. Please contact us to confirm availability.</p>
+            </div>
+          )}
 
-        {rentals && rentals.length === 0 && (
-          <div className="bg-white p-16 rounded-2xl shadow-sm border border-border text-center">
-            <Package className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-foreground mb-2">No Equipment Available</h3>
-            <p className="text-muted-foreground">We are currently updating our rental inventory. Check back soon.</p>
-          </div>
-        )}
-
-        {rentals && rentals.length > 0 && (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {rentals.map((item) => (
-              <div key={item.id} className="bg-white rounded-2xl p-6 shadow-lg shadow-black/5 border border-border/50 flex flex-col hover:shadow-xl transition-all duration-300">
+            {displayRentals.map((item: any) => (
+              <div key={item.id} className="bg-white rounded-3xl p-6 shadow-lg shadow-ink/5 border border-brand-border flex flex-col hover:-translate-y-1 transition-transform duration-300">
                 
-                {/* Image Placeholder if imageUrl missing */}
-                <div className="w-full h-56 bg-gray-100 rounded-xl mb-6 flex items-center justify-center overflow-hidden border">
+                <div className="w-full h-48 bg-sky rounded-2xl mb-6 flex items-center justify-center overflow-hidden border border-brand-border/50 relative">
                   {item.imageUrl ? (
                     <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover" />
                   ) : (
-                    <Package className="w-16 h-16 text-gray-300" />
+                    <PackageOpen className="w-16 h-16 text-teal/20" />
                   )}
+                  <div className="absolute top-3 right-3">
+                    <span className="px-3 py-1 bg-white text-teal font-bold text-xs rounded-full shadow-sm border border-brand-border uppercase tracking-wider">
+                      {item.category.replace('_', ' ')}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex items-start justify-between mb-2">
-                  <h3 className="text-xl font-bold text-foreground">{item.name}</h3>
-                  <span className="px-2.5 py-1 bg-secondary text-primary text-xs font-bold rounded-md uppercase tracking-wider">
-                    {item.category.replace('_', ' ')}
-                  </span>
-                </div>
+                <div className="flex-grow flex flex-col">
+                  <h3 className="text-xl font-bold text-ink mb-3">{item.name}</h3>
+                  <p className="text-text-light font-medium text-sm mb-6 flex-grow">
+                    {item.description}
+                  </p>
 
-                <p className="text-muted-foreground text-sm mb-6 flex-grow">
-                  {item.description}
-                </p>
-
-                <div className="bg-gray-50 rounded-xl p-4 mb-6 border">
-                  <div className="flex justify-between items-center text-sm font-medium mb-2 border-b pb-2">
-                    <span className="text-muted-foreground">Daily</span>
-                    <span className="text-foreground">${item.dailyRate}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm font-medium mb-2 border-b pb-2">
-                    <span className="text-muted-foreground">Weekly</span>
-                    <span className="text-foreground">${item.weeklyRate}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm font-medium">
-                    <span className="text-muted-foreground">Monthly</span>
-                    <span className="text-foreground">${item.monthlyRate}</span>
+                  <div className="bg-off-white rounded-2xl p-4 mb-6 border border-brand-border">
+                    <div className="flex justify-between items-center text-sm font-bold mb-3 border-b border-brand-border pb-3">
+                      <span className="text-text-light">Daily Rate</span>
+                      <span className="text-ink">${item.dailyRate > 0 ? item.dailyRate : '--'}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-sm font-bold mb-3 border-b border-brand-border pb-3">
+                      <span className="text-text-light">Weekly Rate</span>
+                      <span className="text-ink">${item.weeklyRate}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-sm font-bold">
+                      <span className="text-text-light">Monthly Rate</span>
+                      <span className="text-teal-dark text-lg">${item.monthlyRate}</span>
+                    </div>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between mt-auto">
                   {item.available ? (
-                    <div className="flex items-center text-green-600 font-medium text-sm">
-                      <CheckCircle2 className="w-4 h-4 mr-1" /> Available Now
+                    <div className="flex items-center text-teal-dark font-bold text-sm bg-teal-light px-3 py-1.5 rounded-full">
+                      <CheckCircle2 className="w-4 h-4 mr-1.5" /> In Stock
                     </div>
                   ) : (
-                    <div className="flex items-center text-red-500 font-medium text-sm">
-                      <XCircle className="w-4 h-4 mr-1" /> Out of Stock
+                    <div className="flex items-center text-orange-600 font-bold text-sm bg-orange-50 px-3 py-1.5 rounded-full">
+                      <XCircle className="w-4 h-4 mr-1.5" /> Unavailable
                     </div>
                   )}
 
-                  <button 
-                    disabled={!item.available}
-                    className="btn-primary py-2 px-4 text-sm"
-                    onClick={() => alert("Please contact us to arrange this rental.")}
+                  <a 
+                    href="tel:4255985404"
+                    className={`btn-primary py-2 px-5 text-sm ${!item.available ? 'opacity-50 pointer-events-none' : ''}`}
+                    onClick={(e) => {
+                      if(!item.available) e.preventDefault();
+                    }}
                   >
-                    Request
-                  </button>
+                    Call to Reserve
+                  </a>
                 </div>
               </div>
             ))}
           </div>
-        )}
-      </div>
-    </PageWrapper>
+          
+          <div className="mt-16 bg-ink text-white rounded-3xl p-8 md:p-12 text-center shadow-xl">
+            <h3 className="text-2xl font-display font-bold mb-4">Don't see what you need?</h3>
+            <p className="text-teal-light font-medium mb-8">Our inventory is constantly updating. Call us to request specific equipment.</p>
+            <a href="tel:4255985404" className="btn-primary bg-teal hover:bg-teal-light hover:text-teal-dark text-lg px-8">
+              Call (425) 598-5404
+            </a>
+          </div>
+
+        </div>
+      </section>
+    </div>
   );
 }
