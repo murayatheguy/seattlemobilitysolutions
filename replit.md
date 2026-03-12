@@ -1,8 +1,8 @@
-# MedRide Transport - Workspace
+# Seattle Mobility Solutions - Workspace
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. A full-stack wheelchair and gurney transportation service website with quote calculator, booking system, and equipment rentals.
+pnpm workspace monorepo using TypeScript. Full-stack NEMT (Non-Emergency Medical Transportation) website for Seattle Mobility Solutions, Federal Way WA. Features SSR pre-rendering, OBA transit widget, booking system, and equipment rentals.
 
 ## Stack
 
@@ -10,7 +10,7 @@ pnpm workspace monorepo using TypeScript. A full-stack wheelchair and gurney tra
 - **Node.js version**: 24
 - **Package manager**: pnpm
 - **TypeScript version**: 5.9
-- **Frontend**: React + Vite (artifacts/web)
+- **Frontend**: React + Vite (artifacts/web) with SSR pre-rendering via react-helmet-async
 - **API framework**: Express 5 (artifacts/api-server)
 - **Database**: PostgreSQL + Drizzle ORM
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
@@ -38,13 +38,30 @@ artifacts-monorepo/
 
 ## Website Pages
 
-- `/` - Home: Hero, services overview, trust signals, testimonials
-- `/services` - Services: Wheelchair, Gurney, Ambulatory transport detail
+- `/` - Home: Hero, services grid, OBA transit widget, free programs, why-choose-us, testimonials, booking form
+- `/services` - Services: Wheelchair, Gurney, Ambulatory transport + equipment rentals grid
+- `/about` - About: Francis & Sara Mwangi founding story, mission, team values
+- `/contact` - Contact: Booking form + FAQ accordion
+- `/why-choose-us` - Why Choose Us: Expanded feature sections
 - `/rentals` - Equipment Rentals: Mobility equipment catalog
-- `/quote` - Quote Calculator: Instant trip cost estimate
-- `/book` - Book a Ride: Full booking form with confirmation
-- `/about` - About: Company story, mission, team
-- `/contact` - Contact: Form + contact information
+- `/quote` - Quote Calculator
+- `/book` - Book a Ride
+
+## SEO & Pre-rendering
+
+- `react-helmet-async` manages all per-page `<title>`, `<meta>`, `<og:*>`, `<twitter:*>` tags
+- `src/entry-server.tsx` — SSR render entry using `renderToString` + static Wouter router
+- `prerender.ts` — post-build Node script; generates static HTML for all 6 routes
+- `public/sitemap.xml` and `public/robots.txt` — Google crawl ready
+- Schema.org `MedicalBusiness` structured data in all pages
+- Build scripts: `pnpm build:ssr` (SSR bundle), then `node prerender.ts` (generate static HTML)
+- **Production build command**: `pnpm --filter @workspace/web build && SSR=true pnpm --filter @workspace/web build:ssr && cd artifacts/web && node prerender.ts`
+
+## Design System
+
+- Navy: #0f2044, Teal: #09b89d, Off-white: #f7f9fc
+- Fonts: Playfair Display (headings), Plus Jakarta Sans (body), Lora italic (accents)
+- OBA Transit Widget uses VITE_OBA_API_KEY env var (gracefully degrades without it)
 
 ## API Endpoints
 

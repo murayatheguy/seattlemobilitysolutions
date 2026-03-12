@@ -58,7 +58,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen pt-[72px]">
       <Nav />
       <SEO 
-        title="Seattle Mobility Solutions" 
+        title="Professional NEMT Transportation" 
         description="Reliable transport when it matters most. Professional NEMT serving Puget Sound since 2017."
       />
 

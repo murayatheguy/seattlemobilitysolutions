@@ -3,13 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>MedRide Transport</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!--app-head-title-->
+    <title>Seattle Mobility Solutions | Professional NEMT Transportation</title>
+    <!--app-head-meta-->
+    <meta name="description" content="Door-to-door wheelchair, stretcher, and ambulatory medical transport in Federal Way and the Puget Sound region. Available 24/7. Call (425) 598-5404." />
+    <meta name="keywords" content="NEMT Seattle, wheelchair transport Federal Way, medical transportation Puget Sound, non-emergency ambulance, paratransit" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Seattle Mobility Solutions" />
+    <meta property="og:title" content="Seattle Mobility Solutions | Professional NEMT Transportation" />
+    <meta property="og:description" content="Door-to-door wheelchair, stretcher, and ambulatory medical transport in Federal Way and the Puget Sound region. Available 24/7." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Seattlemobility" />
+    <link rel="preconnect" href="https://api.pugetsound.onebusaway.org" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalBusiness",
+      "name": "Seattle Mobility Solutions",
+      "description": "Professional non-emergency medical transportation in Federal Way and the Puget Sound region.",
+      "url": "https://mobilityseattle.com",
+      "telephone": "+14255985404",
+      "email": "info@mobilityseattle.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Federal Way",
+        "addressRegion": "WA",
+        "addressCountry": "US"
+      },
+      "openingHours": "Mo-Su 00:00-24:00",
+      "areaServed": "Puget Sound region",
+      "foundingDate": "2017",
+      "founders": [
+        { "@type": "Person", "name": "Francis Mwangi" },
+        { "@type": "Person", "name": "Sara Mwangi" }
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
