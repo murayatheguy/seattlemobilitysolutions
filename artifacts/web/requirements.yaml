@@ -1,0 +1,27 @@
+packages:
+  "framer-motion": "For page transitions and smooth UI animations"
+  "lucide-react": "For crisp, consistent iconography across the application"
+  "clsx": "For conditional tailwind class merging"
+  "tailwind-merge": "For safely merging tailwind classes in reusable components"
+
+images:
+  - path: "artifacts/web/public/images/hero-bg.png"
+    description: "High quality professional medical transport van exterior, clean white and blue colors, trustworthy, sunny day, soft focus background"
+    aspect_ratio: "16:9"
+  - path: "artifacts/web/public/images/about-team.png"
+    description: "Friendly diverse medical transport team, caring professionals in blue scrubs standing confidently near a clean transport van"
+    aspect_ratio: "16:9"
+  - path: "artifacts/web/public/images/service-wheelchair.png"
+    description: "Modern wheelchair accessible transport service illustration, clean medical blue and white aesthetic, professional and safe"
+    aspect_ratio: "4:3"
+  - path: "artifacts/web/public/images/service-gurney.png"
+    description: "Gurney stretcher medical transport illustration, professional clean blue style, medical equipment"
+    aspect_ratio: "4:3"
+  - path: "artifacts/web/public/images/service-ambulatory.png"
+    description: "Ambulatory assisted medical transport illustration, supportive professional care, walking assistance"
+    aspect_ratio: "4:3"
+
+notes:
+  - Using generated Orval hooks from @workspace/api-client-react
+  - React Query v5 syntax for all data fetching and mutations
+  - Wouter for routing (no nested anchor tags in Links)

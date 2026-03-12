@@ -1,15 +1,22 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: MedRide Transport API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: bookings
+    description: Booking operations
+  - name: quotes
+    description: Quote calculator
+  - name: rentals
+    description: Equipment rentals
+  - name: contact
+    description: Contact form
 paths:
   /healthz:
     get:
@@ -24,6 +31,92 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /quotes/calculate:
+    post:
+      operationId: calculateQuote
+      tags: [quotes]
+      summary: Calculate transport quote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteRequest"
+      responses:
+        "200":
+          description: Quote calculated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteResponse"
+
+  /bookings:
+    post:
+      operationId: createBooking
+      tags: [bookings]
+      summary: Create a new booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingRequest"
+      responses:
+        "201":
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BookingResponse"
+    get:
+      operationId: listBookings
+      tags: [bookings]
+      summary: List all bookings
+      responses:
+        "200":
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BookingResponse"
+
+  /rentals:
+    get:
+      operationId: listRentals
+      tags: [rentals]
+      summary: List available rental equipment
+      responses:
+        "200":
+          description: List of rental equipment
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RentalEquipment"
+
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit a contact form message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactRequest"
+      responses:
+        "200":
+          description: Message submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +127,206 @@ components:
       required:
         - status
 
+    QuoteRequest:
+      type: object
+      properties:
+        serviceType:
+          type: string
+          enum: [wheelchair, gurney, ambulatory]
+        pickupAddress:
+          type: string
+        dropoffAddress:
+          type: string
+        distanceMiles:
+          type: number
+        roundTrip:
+          type: boolean
+        specialRequirements:
+          type: string
+      required:
+        - serviceType
+        - distanceMiles
+        - roundTrip
+
+    QuoteResponse:
+      type: object
+      properties:
+        estimatedCost:
+          type: number
+        baseFare:
+          type: number
+        distanceFee:
+          type: number
+        roundTripFee:
+          type: number
+        breakdown:
+          type: object
+          properties:
+            serviceType:
+              type: string
+            distanceMiles:
+              type: number
+            roundTrip:
+              type: boolean
+          required:
+            - serviceType
+            - distanceMiles
+            - roundTrip
+      required:
+        - estimatedCost
+        - baseFare
+        - distanceFee
+        - roundTripFee
+        - breakdown
+
+    BookingRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        serviceType:
+          type: string
+          enum: [wheelchair, gurney, ambulatory]
+        pickupAddress:
+          type: string
+        dropoffAddress:
+          type: string
+        pickupDate:
+          type: string
+        pickupTime:
+          type: string
+        roundTrip:
+          type: boolean
+        specialRequirements:
+          type: string
+        estimatedCost:
+          type: number
+      required:
+        - firstName
+        - lastName
+        - email
+        - phone
+        - serviceType
+        - pickupAddress
+        - dropoffAddress
+        - pickupDate
+        - pickupTime
+        - roundTrip
+
+    BookingResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        confirmationNumber:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        serviceType:
+          type: string
+        pickupAddress:
+          type: string
+        dropoffAddress:
+          type: string
+        pickupDate:
+          type: string
+        pickupTime:
+          type: string
+        roundTrip:
+          type: boolean
+        specialRequirements:
+          type: string
+        estimatedCost:
+          type: number
+        status:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - confirmationNumber
+        - firstName
+        - lastName
+        - email
+        - phone
+        - serviceType
+        - pickupAddress
+        - dropoffAddress
+        - pickupDate
+        - pickupTime
+        - roundTrip
+        - status
+        - createdAt
+
+    RentalEquipment:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+          enum: [wheelchair, mobility_aid, bed, lift, other]
+        description:
+          type: string
+        dailyRate:
+          type: number
+        weeklyRate:
+          type: number
+        monthlyRate:
+          type: number
+        available:
+          type: boolean
+        imageUrl:
+          type: string
+      required:
+        - id
+        - name
+        - category
+        - description
+        - dailyRate
+        - weeklyRate
+        - monthlyRate
+        - available
+
+    ContactRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+      required:
+        - name
+        - email
+        - message
+
+    ContactResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message
