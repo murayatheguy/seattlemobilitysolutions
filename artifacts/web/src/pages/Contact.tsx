@@ -5,6 +5,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { MapPin, Phone, Mail, Clock, CheckCircle2 } from "lucide-react";
+import { AddressAutocomplete } from "@/components/AddressAutocomplete";
 
 export default function Contact() {
   useEffect(() => {
@@ -127,12 +128,24 @@ export default function Contact() {
 
                     <div>
                       <label className="input-label">Pickup Address</label>
-                      <input required type="text" className="input-field" value={formData.pickupAddress} onChange={e => setFormData({...formData, pickupAddress: e.target.value})} />
+                      <AddressAutocomplete
+                        required
+                        className="input-field"
+                        value={formData.pickupAddress}
+                        onChange={v => setFormData({...formData, pickupAddress: v})}
+                        placeholder="Start typing a pickup address…"
+                      />
                     </div>
 
                     <div>
                       <label className="input-label">Destination Address</label>
-                      <input required type="text" className="input-field" value={formData.dropoffAddress} onChange={e => setFormData({...formData, dropoffAddress: e.target.value})} />
+                      <AddressAutocomplete
+                        required
+                        className="input-field"
+                        value={formData.dropoffAddress}
+                        onChange={v => setFormData({...formData, dropoffAddress: v})}
+                        placeholder="Clinic, hospital, or full address…"
+                      />
                     </div>
 
                     <div>

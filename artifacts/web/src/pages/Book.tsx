@@ -4,6 +4,7 @@ import { RevealWrapper } from "@/components/RevealWrapper";
 import { useCreateBooking } from "@workspace/api-client-react";
 import { Calendar, Clock, CheckCircle } from "lucide-react";
 import { Link } from "wouter";
+import { AddressAutocomplete } from "@/components/AddressAutocomplete";
 
 export default function Book() {
   useEffect(() => {
@@ -147,11 +148,23 @@ export default function Book() {
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
                       <label className="input-label">Pickup Address</label>
-                      <input required type="text" className="input-field" placeholder="Full address" value={formData.pickupAddress} onChange={e => setFormData({...formData, pickupAddress: e.target.value})} />
+                      <AddressAutocomplete
+                        required
+                        className="input-field"
+                        value={formData.pickupAddress}
+                        onChange={v => setFormData({...formData, pickupAddress: v})}
+                        placeholder="Start typing a pickup address…"
+                      />
                     </div>
                     <div>
                       <label className="input-label">Dropoff Address</label>
-                      <input required type="text" className="input-field" placeholder="Full address or Clinic Name" value={formData.dropoffAddress} onChange={e => setFormData({...formData, dropoffAddress: e.target.value})} />
+                      <AddressAutocomplete
+                        required
+                        className="input-field"
+                        value={formData.dropoffAddress}
+                        onChange={v => setFormData({...formData, dropoffAddress: v})}
+                        placeholder="Clinic, hospital, or full address…"
+                      />
                     </div>
                   </div>
 
