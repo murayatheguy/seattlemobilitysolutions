@@ -26,8 +26,9 @@ export function Footer() {
                 <FaPhone className="w-4 h-4" />
               </a>
             </div>
-            <p className="text-teal font-serif italic text-lg font-semibold mt-4">
-              *Access Your World*
+            <p className="font-serif italic mt-4 leading-snug">
+              <span className="block text-xs text-white/40">Whether you ride with us or not —</span>
+              <span className="block text-lg text-teal font-semibold">Access Your World.</span>
             </p>
           </div>
 

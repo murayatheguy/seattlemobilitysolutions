@@ -49,14 +49,10 @@ export default function About() {
               <h2 className="text-3xl md:text-4xl font-display font-bold text-navy mb-6">Our Founding Story</h2>
               <div className="space-y-6 text-lg text-brand-text font-medium">
                 <p>
-                  Seattle Mobility Solutions was founded in 2017 by Francis and Sara Mwangi. Recognizing a critical gap in reliable, compassionate medical transportation in the Federal Way area, they set out to create a service built on empathy.
+                  We started Seattle Mobility Solutions in 2017 because we watched too many people miss doctor's appointments, dialysis sessions, and surgeries — not because they didn't want to go, but because they had no way to get there. That's still why we do this.
                 </p>
-                <blockquote className="border-l-4 border-teal pl-6 py-2 my-8 text-navy font-serif italic text-xl">
-                  "We saw patients missing critical appointments simply because they lacked safe transport. We wanted to build a company that treats every passenger like our own family."
-                  <footer className="text-sm font-sans font-bold text-teal mt-2">— Francis Mwangi</footer>
-                </blockquote>
                 <p>
-                  Today, we operate a diverse fleet of specialized vehicles equipped to handle ambulatory, wheelchair, and gurney transports. Despite our growth, our core mission remains the same: to provide safe, punctual, and caring transport that gives peace of mind to patients and their loved ones.
+                  Our job is to get you where you need to go with dignity and reliability. But we also know that not everyone can afford private transport — so we've made it part of our mission to connect people with every free and low-cost option available in this region. A rising tide lifts all boats.
                 </p>
               </div>
             </RevealWrapper>

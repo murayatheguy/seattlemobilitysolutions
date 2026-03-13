@@ -1,0 +1,121 @@
+# Replit Agent Prompt — Messaging & Copy Update
+# Seattle Mobility Solutions — "We Genuinely Care" Voice Infusion
+
+## CONTEXT
+The site structure, layout, and components are already built. Do NOT restructure pages, change layouts, or alter component architecture. This prompt is COPY AND MESSAGING ONLY — update text content and add one new section as described below.
+
+---
+
+## CORE BRAND VOICE TO INFUSE
+
+Seattle Mobility Solutions genuinely cares about people's mobility — whether or not they book a ride. This should feel like a quiet, confident conviction woven through the site, not a marketing slogan. The tone is warm, direct, and community-minded. Avoid corporate language. Avoid over-promising. Let the honesty do the work.
+
+---
+
+## 1. HERO SECTION — update subtext only
+
+**Current subtext (roughly):**
+"Seattle Mobility Solutions provides professional, door-to-door medical transportation for wheelchair users, ambulatory patients, and stretcher transport — 24 hours a day, 7 days a week."
+
+**Replace with:**
+"Seattle Mobility Solutions provides professional, door-to-door medical transportation for wheelchair users, ambulatory patients, and stretcher transport — 24 hours a day, 7 days a week. Can't book with us today? We'll still help you find a way."
+
+The last sentence should render in a slightly muted color (text-light or 75% opacity) to feel like a genuine aside, not a headline.
+
+---
+
+## 2. RESOURCES NUDGE BAR — rewrite text only
+
+This is the info bar at the bottom of the Services section, just above the Transit Finder.
+
+**Replace current text with:**
+"Not everyone can afford private transport — and we think that's worth fixing. That's why we point every visitor toward free and low-cost options in King and Pierce counties, no booking required."
+
+Keep the "View free resources →" link exactly as-is.
+
+---
+
+## 3. FREE PROGRAMS SECTION — update heading and subtext only
+
+**Current heading:** "Free & Low-Cost Programs for Eligible Riders"
+**Replace with:** "Can't afford a ride? You still deserve to get there."
+
+**Current subtext:** "If cost is a barrier, these public programs may help. We're happy to point you in the right direction."
+**Replace with:** "These public programs exist to make sure nobody gets left behind. We link you directly — no strings attached."
+
+---
+
+## 4. CONTACT SECTION — update headline and subtext only
+
+**Current headline:** "Ready to ride with us directly?"
+**Replace with:** "Book with us — or just ask for help."
+
+**Current subtext (roughly):** "When public transit or paratransit programs can't meet your timeline or medical needs — we're here, 24 hours a day."
+**Replace with:** "If our service is the right fit, we'd love to take care of you. If it's not, we'll help you find what is. Either way, you're not on your own."
+
+---
+
+## 5. WHY CHOOSE US SECTION — update section subtext only
+
+**Current subtext (roughly):** "Professional medical transport done right — on time, every time, with drivers who genuinely care."
+**Replace with:** "We show up for our riders — and for our community. That means doing the job right, and making sure everyone has somewhere to turn."
+
+---
+
+## 6. ADD A NEW "OUR PROMISE" SECTION
+
+Insert this section **between the Testimonials section and the Contact/Booking section**.
+
+**Layout:** Full-width, centered text only. No cards, no grid, no icons.
+**Background:** teal-light (#e6faf7)
+**Padding:** Same as other sections (96px top/bottom on desktop, 72px on mobile)
+
+**Content:**
+
+Small eyebrow label (teal, uppercase, same style as other eyebrows):
+"Our Promise"
+
+Large centered quote in Lora italic, roughly 22–26px, color: navy (#0f2044), max-width 700px, centered:
+"We built this site so that anyone — regardless of income, insurance, or ability to pay — can find transportation. If that means booking one of our rides, wonderful. If it means a Metro Access application or an OBA bus stop, that's wonderful too. You getting where you need to go is the whole point."
+
+Below the quote, a single attribution line in small muted text:
+"— Francis & Sara Mwangi, Founders · Seattle Mobility Solutions · Est. 2017"
+
+Then a teal pill button centered below:
+"Book a Ride with Us" → links to #contact
+
+**No other elements.** Keep it quiet and confident.
+
+---
+
+## 7. ABOUT PAGE — update founders paragraph only
+
+Find the founders/origin story paragraph on the /about page.
+
+**Replace whatever is there with:**
+
+**Paragraph 1:**
+"We started Seattle Mobility Solutions in 2017 because we watched too many people miss doctor's appointments, dialysis sessions, and surgeries — not because they didn't want to go, but because they had no way to get there. That's still why we do this."
+
+**Paragraph 2:**
+"Our job is to get you where you need to go with dignity and reliability. But we also know that not everyone can afford private transport — so we've made it part of our mission to connect people with every free and low-cost option available in this region. A rising tide lifts all boats."
+
+---
+
+## 8. FOOTER — update tagline only
+
+**Current:** "Access Your World" (in Lora italic)
+
+**Replace with two lines, both in Lora italic:**
+Line 1 (small, muted — roughly 12px, 40% white opacity): "Whether you ride with us or not —"
+Line 2 (normal tagline size, teal color): "Access Your World."
+
+---
+
+## TONE REMINDERS FOR ALL COPY
+
+- Never say "we're more than just a transport company" — show it, don't say it
+- Never use the word "journey" as a metaphor
+- Avoid exclamation points except in the form success message
+- Keep sentences short. One idea per sentence.
+- The voice is a trusted neighbor, not a marketing department

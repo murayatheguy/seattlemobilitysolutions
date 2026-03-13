@@ -84,7 +84,8 @@ export default function Home() {
               </h1>
               
               <p className="text-lg md:text-xl text-brand-text font-medium mb-10 max-w-2xl leading-relaxed" style={{ animation: 'fadeUp 0.6s ease forwards', animationDelay: '0.5s', opacity: 0 }}>
-                Seattle Mobility Solutions provides professional, door-to-door medical transportation for wheelchair users, ambulatory patients, and stretcher transport — 24 hours a day, 7 days a week.
+                Seattle Mobility Solutions provides professional, door-to-door medical transportation for wheelchair users, ambulatory patients, and stretcher transport — 24 hours a day, 7 days a week.{" "}
+                <span className="opacity-60">Can't book with us today? We'll still help you find a way.</span>
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4" style={{ animation: 'fadeUp 0.6s ease forwards', animationDelay: '0.6s', opacity: 0 }}>
@@ -255,10 +256,10 @@ export default function Home() {
 
             <div id="resources" className="mt-8 bg-mist p-6 rounded-2xl border border-border-mid flex flex-col md:flex-row items-center justify-between gap-4">
               <p className="text-brand-text font-medium text-center md:text-left">
-                <strong className="text-navy">Need a free option?</strong> We also provide links to King County Metro Access, Pierce Transit SHUTTLE, live OBA bus arrivals, and ORCA reduced-fare cards.
+                Not everyone can afford private transport — and we think that's worth fixing. That's why we point every visitor toward free and low-cost options in King and Pierce counties, no booking required.
               </p>
               <a href="#transit" className="shrink-0 px-4 py-2 rounded-xl border-2 border-brand-border text-navy font-bold hover:bg-white transition-colors text-sm bg-transparent">
-                View Free Resources &rarr;
+                View free resources &rarr;
               </a>
             </div>
 
@@ -297,8 +298,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <RevealWrapper>
             <div className="mb-10">
-              <h3 className="text-2xl font-display font-bold text-navy mb-2">Free & Low-Cost Programs for Eligible Riders</h3>
-              <p className="text-text-light font-medium">If cost is a barrier, these public programs may help.</p>
+              <h3 className="text-2xl font-display font-bold text-navy mb-2">Can't afford a ride? You still deserve to get there.</h3>
+              <p className="text-text-light font-medium">These public programs exist to make sure nobody gets left behind. We link you directly — no strings attached.</p>
             </div>
             
             <div className="grid md:grid-cols-2 gap-6">
@@ -338,9 +339,12 @@ export default function Home() {
           <RevealWrapper>
             <div className="text-center mb-16">
               <span className="text-teal font-bold text-sm tracking-widest uppercase mb-2 block">Why Choose Us</span>
-              <h2 className="text-4xl md:text-5xl font-display font-bold text-navy">
+              <h2 className="text-4xl md:text-5xl font-display font-bold text-navy mb-4">
                 The standard of care <br/> you deserve
               </h2>
+              <p className="text-lg text-brand-text font-medium max-w-2xl mx-auto">
+                We show up for our riders — and for our community. That means doing the job right, and making sure everyone has somewhere to turn.
+              </p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -398,6 +402,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 7b. Our Promise */}
+      <section className="py-24 lg:py-28 bg-[#e6faf7]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <RevealWrapper>
+            <span className="text-teal font-bold text-sm tracking-widest uppercase mb-6 block">Our Promise</span>
+            <blockquote className="font-serif italic text-navy leading-relaxed mb-8" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.5rem)' }}>
+              "We built this site so that anyone — regardless of income, insurance, or ability to pay — can find transportation. If that means booking one of our rides, wonderful. If it means a Metro Access application or an OBA bus stop, that's wonderful too. You getting where you need to go is the whole point."
+            </blockquote>
+            <p className="text-sm text-text-light font-medium mb-8">
+              — Francis & Sara Mwangi, Founders · Seattle Mobility Solutions · Est. 2017
+            </p>
+            <a href="#contact" className="inline-flex items-center gap-2 bg-teal text-white font-bold px-6 py-3 rounded-full hover:bg-teal-dark transition-colors text-sm">
+              Book a Ride with Us
+            </a>
+          </RevealWrapper>
+        </div>
+      </section>
+
       {/* 8. Contact / Booking */}
       <section id="contact" className="py-24 bg-navy relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(#ffffff 2px, transparent 2px)", backgroundSize: "32px 32px" }} />
@@ -409,10 +431,10 @@ export default function Home() {
               <div>
                 <p className="text-teal font-bold uppercase tracking-widest text-sm mb-4">Book Our NEMT Service</p>
                 <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-                  Ready to ride <br/> with us directly?
+                  Book with us — <br/> or just ask for help.
                 </h2>
                 <p className="text-white/60 text-lg font-medium mb-12 max-w-md">
-                  When public transit can't meet your timeline — we're here 24 hours a day.
+                  If our service is the right fit, we'd love to take care of you. If it's not, we'll help you find what is. Either way, you're not on your own.
                 </p>
 
                 <div className="space-y-4 mb-8">
