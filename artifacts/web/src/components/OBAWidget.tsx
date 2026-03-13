@@ -6,7 +6,7 @@ export function OBAWidget() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [stops, setStops] = useState<any[]>([]);
-  const apiKey = import.meta.env.NEXT_PUBLIC_OBA_API_KEY || import.meta.env.VITE_OBA_API_KEY;
+  const apiKey = (import.meta.env.NEXT_PUBLIC_OBA_API_KEY || import.meta.env.VITE_OBA_API_KEY)?.trim();
 
   const handleSearch = async (queryAddress: string) => {
     if (!apiKey) {
